@@ -26,6 +26,8 @@ class ChatController extends Controller
      */
     public function fetchMessages(Request $request)
     {
+        $this->authorize('viewUsers', 'App\\User');
+
         $messages = $this->chatRepo->getPaginatedMessages(
             $request->query('limit', 5),
             $request->query('id', 0)
